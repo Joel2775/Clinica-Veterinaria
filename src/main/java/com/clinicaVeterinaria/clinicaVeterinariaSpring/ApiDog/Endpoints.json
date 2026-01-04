@@ -1,0 +1,193 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Módulo predeterminado",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/clinica/mascotas": {
+      "get": {
+        "summary": "ObtenerMascotas",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "nombre": "Firulais",
+                    "especie": "Perro",
+                    "fechaNacimiento": "2012-06-20",
+                    "propietario": "Juan Perez"
+                  },
+                  {
+                    "id": 2,
+                    "nombre": "Michi",
+                    "especie": "Gato",
+                    "fechaNacimiento": "2020-12-14",
+                    "propietario": "Ana Gomez"
+                  },
+                  {
+                    "id": 3,
+                    "nombre": "Nemo",
+                    "especie": "Pez",
+                    "fechaNacimiento": "2024-03-02",
+                    "propietario": "Carlos Lopez"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/clinica/mascotas/1": {
+      "get": {
+        "summary": "BuscarMascotaId",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "id": 1,
+                  "nombre": "Firulais",
+                  "especie": "Perro",
+                  "fechaNacimiento": "2012-06-20",
+                  "propietario": "Juan Perez"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/clinica/mascotas/menores": {
+      "get": {
+        "summary": "MascotasMenores",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "edad",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "6",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 2,
+                    "nombre": "Michi",
+                    "especie": "Gato",
+                    "fechaNacimiento": "2020-12-14",
+                    "propietario": "Ana Gomez"
+                  },
+                  {
+                    "id": 3,
+                    "nombre": "Nemo",
+                    "especie": "Pez",
+                    "fechaNacimiento": "2024-03-02",
+                    "propietario": "Carlos Lopez"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/clinica/mascotas/crearMascota": {
+      "post": {
+        "summary": "CrearMascota",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 4,
+                "nombre": "Curly",
+                "especie": "Perro",
+                "fechaNacimiento": "2019-08-04",
+                "propietario": "Jorge Luna"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "id": 4,
+                  "nombre": "Curly",
+                  "especie": "Perro",
+                  "fechaNacimiento": "2019-08-04",
+                  "propietario": "Jorge Luna"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {},
+    "securitySchemes": {}
+  },
+  "servers": [],
+  "security": []
+}
